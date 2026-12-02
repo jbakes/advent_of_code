@@ -1,0 +1,3 @@
+# Personal puzzle inputs and temporary downloads
+/day[0-9][0-9]/input.txt
+/day[0-9][0-9]/.aoc-input-*
