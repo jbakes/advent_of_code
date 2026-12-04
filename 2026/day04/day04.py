@@ -16,7 +16,6 @@ def check_instruction_length(barcode, n):
     return True
 
 def get_min_length(barcode):
-    # only really need to check prime lengths, but this is easier to implement
     for n in range(1, len(barcode) + 1):
         if check_instruction_length(barcode, n):
             return n
