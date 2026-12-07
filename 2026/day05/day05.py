@@ -1,4 +1,6 @@
 import re
+from collections import deque
+from itertools import product
 from pathlib import Path
 
 day = '05'
@@ -68,30 +70,23 @@ else:
 
 
 start = 0
-values = set()
-
-for i in range(len(fns)):
-    for j in range(len(fns)):
-        for k in range(len(fns)):
-            values.add(fns[k](fns[j](fns[i](start))))
+values = {
+    third(second(first(start)))
+    for first, second, third in product(fns, repeat=3)
+}
 
 print(f"Day {day} Part 1: {sum(values)}")
 
 # part 2
 
-values = set()
-values.add(start)
-
-while True:
-    curr_size = len(values)
-
-    for i in range(len(fns)):
-        for val in list(values):
-            new_val = fns[i](val)
-            if len(str(new_val)) < 5:
-                values.add(new_val)
-
-    if len(values) == curr_size:
-        break
+values = {start}
+pending = deque([start])
+while pending:
+    value = pending.popleft()
+    for apply in fns:
+        new_value = apply(value)
+        if len(str(new_value)) < 5 and new_value not in values:
+            values.add(new_value)
+            pending.append(new_value)
 
 print(f"Day {day} Part 2: {sum(values)}")
